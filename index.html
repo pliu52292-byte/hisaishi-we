@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>電影配樂大師介紹：久石讓 Joe Hisaishi</title>
+  <style>
+    :root {
+      --bg-cream: #fdf8ef;
+      --bg-sage: #e9f2e9;
+      --accent-green: #5a8268;
+      --accent-gold: #c89b54;
+      --accent-blue: #64889c;
+      --text-main: #343d39;
+      --text-muted: #616e68;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 25px rgba(52, 61, 57, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #f4f7f1 0%, var(--bg-cream) 45%, #eef4f6 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* 頂部主視覺區 Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      background: radial-gradient(circle at top right, rgba(200, 155, 84, 0.16), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(90, 130, 104, 0.18), transparent 50%);
+      border-bottom: 1px solid rgba(90, 130, 104, 0.15);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-green);
+      color: #fff;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #253b31;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero .quote {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* 主內容容器 */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.7rem;
+      color: #253b31;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 30px;
+    }
+
+    /* 大師簡介與特色卡片 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--accent-green);
+      transition: transform 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-card h3 {
+      color: var(--accent-green);
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    /* 經典代表作互動翻轉卡片 */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 250px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flip-card-front {
+      background: linear-gradient(135deg, #ffffff 0%, var(--bg-sage) 100%);
+      border: 1px solid rgba(90, 130, 104, 0.22);
+      text-align: center;
+    }
+
+    .flip-card-front .movie-tag {
+      font-size: 0.88rem;
+      color: var(--accent-blue);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .flip-card-front h3 {
+      font-size: 1.25rem;
+      color: #253b31;
+      margin-bottom: 14px;
+    }
+
+    .flip-hint {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .flip-card-back {
+      background: #2f4d3f;
+      color: #f9f7f2;
+      transform: rotateY(180deg);
+      text-align: left;
+    }
+
+    .flip-card-back h4 {
+      color: #e6c687;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .flip-card-back p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* 互動小測驗 Quiz */
+    .quiz-box {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .quiz-item {
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed #d7e0da;
+    }
+
+    .quiz-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: #253b31;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid #d5ded8;
+      background: #fafcfb;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-green);
+      background: var(--bg-sage);
+    }
+
+    .option-btn.correct {
+      background: #dff0e2;
+      border-color: #42855b;
+      color: #1f4d30;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #fbe4e4;
+      border-color: #c95a5a;
+      color: #6b2222;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 22px;
+    }
+
+    /* 頁尾 Footer */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      background: #253b31;
+      color: #e6eee9;
+      font-size: 0.92rem;
+    }
+
+    footer p {
+      margin: 6px 0;
+    }
+
+    footer .source {
+      color: #b7c8be;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 60px 16px 45px;
+      }
+      .flip-card {
+        height: 230px;
+      }
+      .quiz-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部主視覺區 -->
+  <header class="hero">
+    <div class="badge">動畫音樂詩人</div>
+    <h1>久石讓 Joe Hisaishi</h1>
+    <p class="subtitle">本名：藤澤守 ｜ 日本電影配樂大師</p>
+    <p class="quote">「用純粹的鋼琴與溫暖的弦樂，把每一幕動畫畫面，譜寫成留在心中的童年風景。」</p>
+  </header>
+
+  <main class="container">
+    <!-- 大師簡介與音樂特色 -->
+    <section>
+      <h2 class="section-title">大師簡介與音樂特色</h2>
+      <p class="section-desc">結合古典、電子與極簡主義，打造出獨一無二的吉卜力聽覺世界</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>古典與電子的完美融合</h3>
+          <p>擅長將古典交響樂編制與現代電子音樂結合，讓配樂既有磅礴的戲劇張力，又不失細膩的現代感。</p>
+        </div>
+        <div class="feature-card">
+          <h3>溫暖純粹的旋律線</h3>
+          <p>旋律平易近人卻極具感染力，常帶有淡淡的鄉愁與療癒氣息，聽過一次就難以忘懷。</p>
+        </div>
+        <div class="feature-card">
+          <h3>極強的畫面敘事感</h3>
+          <p>善用鋼琴單音與弦樂層次來描繪角色心境，讓觀眾即使閉上眼睛，也能感受到電影裡的風與光影。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 經典代表作互動區 -->
+    <section>
+      <h2 class="section-title">必聽經典電影配樂</h2>
+      <p class="section-desc">點擊下方卡片，翻面查看每首曲子的賞析亮點！</p>
+      <div class="works-grid">
+        <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="movie-tag">電影：《神隱少女》</div>
+              <h3>《One Summer's Day》<br>那年夏天</h3>
+              <span class="flip-hint">點擊翻面看賞析 →</span>
+            </div>
+            <div class="flip-card-back">
+              <h4>賞析亮點</h4>
+              <p>以清澈的鋼琴單音開場，搭配輕柔的弦樂鋪陳，完美描繪千尋踏入神祕異世界時，既好奇、迷惘又帶著溫柔回憶的童年心境。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="movie-tag">電影：《龍貓》</div>
+              <h3>《Path of the Wind》<br>風之通道</h3>
+              <span class="flip-hint">點擊翻面看賞析 →</span>
+            </div>
+            <div class="flip-card-back">
+              <h4>賞析亮點</h4>
+              <p>結合空靈的合成器音效與優雅的弦樂旋律，帶出鄉間夜晚的神祕感與龍貓現身時的奇幻氣息，節奏輕快又充滿想像力。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="movie-tag">電影：《霍爾的移動城堡》</div>
+              <h3>《Merry-Go-Round of Life》<br>人生的旋轉木馬</h3>
+              <span class="flip-hint">點擊翻面看賞析 →</span>
+            </div>
+            <div class="flip-card-back">
+              <h4>賞析亮點</h4>
+              <p>以華爾滋三拍子為基礎，從孤單的鋼琴獨奏逐漸轉為華麗磅礴的交響樂，象徵蘇菲與霍爾命運交織的浪漫與起伏。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 隨堂互動小測驗 -->
+    <section>
+      <h2 class="section-title">隨堂互動小測驗</h2>
+      <p class="section-desc">考考你對久石讓大師的了解，點擊選項即時看結果！</p>
+      <div class="quiz-box">
+        <div class="quiz-item" data-answer="1">
+          <div class="quiz-question">Q1. 《人生的旋轉木馬（Merry-Go-Round of Life）》是哪一部電影的經典配樂？</div>
+          <div class="options">
+            <button class="option-btn" onclick="checkAnswer(this, 0)">A. 《龍貓》</button>
+            <button class="option-btn" onclick="checkAnswer(this, 1)">B. 《霍爾的移動城堡》</button>
+            <button class="option-btn" onclick="checkAnswer(this, 2)">C. 《神隱少女》</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-answer="2">
+          <div class="quiz-question">Q2. 下列哪一首曲子以清澈的鋼琴單音開場，描繪千尋踏入異世界時的心境？</div>
+          <div class="options">
+            <button class="option-btn" onclick="checkAnswer(this, 0)">A. 《Path of the Wind（風之通道）》</button>
+            <button class="option-btn" onclick="checkAnswer(this, 1)">B. 《Merry-Go-Round of Life（人生的旋轉木馬）》</button>
+            <button class="option-btn" onclick="checkAnswer(this, 2)">C. 《One Summer's Day（那年夏天）》</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer>
+    <p>新生醫專《電影配樂欣賞》第 1 組製作</p>
+    <p class="source">資料參考來源：久石讓官方網站（joehisaishi.com）、吉卜力工作室官方資料、維基百科「久石讓」條目</p>
+  </footer>
+
+  <script>
+    function checkAnswer(button, selectedIndex) {
+      const quizItem = button.closest('.quiz-item');
+      const correctIndex = Number(quizItem.dataset.answer);
+      const buttons = quizItem.querySelectorAll('.option-btn');
+      const feedback = quizItem.querySelector('.feedback');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIndex) {
+          btn.classList.add('correct');
+        }
+      });
+
+      if (selectedIndex === correctIndex) {
+        feedback.textContent = '答對了！你真是電影配樂小達人！';
+        feedback.style.color = '#2e7d4f';
+      } else {
+        button.classList.add('wrong');
+        feedback.textContent = '差一點點～正確答案已用綠色標示出來囉！';
+        feedback.style.color = '#b84242';
+      }
+    }
+  </script>
+</body>
+</html>
